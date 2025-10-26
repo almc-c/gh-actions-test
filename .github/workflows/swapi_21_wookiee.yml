@@ -28,7 +28,9 @@ jobs:
         id: api_fetch
         run: |
           # Define the API endpoint and the output file
-          API_ENDPOINT="https://swapi.dev/api/people/21/?format=wookiee" 
+          #API_ENDPOINT="https://swapi.dev/api/people/21/?format=wookiee" 
+          API_ENDPOINT="https://swapi.dev/api/people/21/" 
+
           OUTPUT_FILE="swapi_data.json"
           
           echo "Fetching data for character 21 from SWAPI..."
