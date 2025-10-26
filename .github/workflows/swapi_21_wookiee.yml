@@ -23,6 +23,11 @@ jobs:
       - name: 📅 Get Today's Date
         id: date
         run: echo "DATE_STAMP=$(date +'%Y-%m-%d')" >> $GITHUB_ENV
+      
+      - name: 📅 Get Today's Full Timestamp
+        id: timestamp
+        # The format +'%Y-%m-%d-%H-%M-%S' captures Year-Month-Day-Hour-Minute-Second
+        run: echo "TIME_STAMP=$(date +'%Y-%m-%d-%H-%M-%S')" >> $GITHUB_ENV
 
       - name: 🚀 Fetch API Data and Format with jq
         id: api_fetch
@@ -59,12 +64,12 @@ jobs:
           # The branch to commit to. Update 'main' if your default branch is different.
           # //branch: 'main'
           # Define the dynamic branch name: People/21/YYYY-MM-DD
-          branch: 'People/21/${{ env.DATE_STAMP }}'
+          branch: 'People/21/${{ env.TIME_STAMP }}'
           
           # Specify the file to commit
           file_pattern: 'swapi_data.json'
           # Set a clear commit message
-          commit_message: '🤖 Daily SWAPI update: fetched character 21 details at ${{env.DATE_STAMP}}'         
+          commit_message: '🤖 Daily SWAPI update: fetched character 21 details at ${{env.TIME_STAMP}}'         
           # Set the commit author details
           commit_author: 'GitHub Actions <action@github.com>'
           # Ensure a new commit is created only if there are actual file changes
