@@ -1,0 +1,57 @@
+name: Daily SWAPI Data Update
+
+on:
+  schedule:
+    # Runs at 13:00 UTC, which corresponds to 7:00 AM CST
+    # Cron format is: minute hour day-of-month month day-of-week
+    - cron: '0 13 * * *'
+  # Allows manual execution from the Actions tab
+  workflow_dispatch:
+
+jobs:
+  fetch-and-commit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: ⬇️ Checkout Repository
+        # Action to pull the code so we can add new files
+        uses: actions/checkout@v4
+
+      - name: 🚀 Fetch API Data and Format with jq
+        id: api_fetch
+        run: |
+          # Define the API endpoint and the output file
+          API_ENDPOINT="https://swapi.dev/api/people/21/?format=wookiee" 
+          OUTPUT_FILE="swapi_data.json"
+          
+          echo "Fetching data for character 21 from SWAPI..."
+          
+          # Use curl to fetch the data. 
+          # The -s flag makes it silent.
+          # The output is piped (|) to jq.
+          # jq '.' reformats the JSON to be "pretty" (indented and readable).
+          # The final output is redirected (>) to the file.
+          curl -s "$API_ENDPOINT" | jq '.' > "$OUTPUT_FILE"
+          
+          # Check if the file was created.
+          if [ -f "$OUTPUT_FILE" ]; then
+            echo "Successfully saved formatted JSON to $OUTPUT_FILE"
+          else
+            echo "Error: Data file was not created or the API call failed."
+            exit 1
+          fi
+
+      - name: 🔄 Commit and Push Changes
+        # This action handles staging and pushing the new file/changes
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          # Specify the file to commit
+          file_pattern: 'swapi_data.json'
+          # Set a clear commit message
+          commit_message: '🤖 Daily SWAPI update: fetched character 21 details'
+          # The branch to commit to. Update 'main' if your default branch is different.
+          branch: 'main'
+          # Set the commit author details
+          commit_author: 'GitHub Actions <action@github.com>'
+          # Ensure a new commit is created only if there are actual file changes
+          commit_options: '--no-verify'
