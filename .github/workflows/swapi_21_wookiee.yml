@@ -27,7 +27,7 @@ jobs:
       - name: 📅 Get Today's Full Timestamp
         id: timestamp
         # The format +'%Y-%m-%d-%H-%M-%S' captures Year-Month-Day-Hour-Minute-Second
-        run: echo "TIME_STAMP=$(date +'%Y-%m-%d-%H-%M-%S')" >> $GITHUB_ENV
+        run: echo "TIME_STAMP=$(date +'%Y-%m-%d_%H.%M.%S')" >> $GITHUB_ENV
 
       - name: 🚀 Fetch API Data and Format with jq
         id: api_fetch
