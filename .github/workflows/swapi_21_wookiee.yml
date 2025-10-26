@@ -20,6 +20,10 @@ jobs:
         # Action to pull the code so we can add new files
         uses: actions/checkout@v4
 
+        - name: 📅 Get Today's Date
+        id: date
+        run: echo "DATE_STAMP=$(date +'%Y-%m-%d')" >> $GITHUB_ENV
+
       - name: 🚀 Fetch API Data and Format with jq
         id: api_fetch
         run: |
@@ -48,13 +52,20 @@ jobs:
         # This action handles staging and pushing the new file/changes
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
+          # create a NEW branch
+          create_new_branch_force: true
+          # The branch to commit to. Update 'main' if your default branch is different.
+          # //branch: 'main'
+          # Define the dynamic branch name: People/21/YYYY-MM-DD
+          branch: 'People/21/${{ env.DATE_STAMP }}'
+          
           # Specify the file to commit
           file_pattern: 'swapi_data.json'
           # Set a clear commit message
-          commit_message: '🤖 Daily SWAPI update: fetched character 21 details'
-          # The branch to commit to. Update 'main' if your default branch is different.
-          branch: 'main'
+          commit_message: '🤖 Daily SWAPI update: fetched character 21 details at ${{env.DATE_STAMP}}'         
           # Set the commit author details
           commit_author: 'GitHub Actions <action@github.com>'
           # Ensure a new commit is created only if there are actual file changes
           commit_options: '--no-verify'
+
+          
