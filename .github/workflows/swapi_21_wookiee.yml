@@ -20,7 +20,7 @@ jobs:
         # Action to pull the code so we can add new files
         uses: actions/checkout@v4
 
-        - name: 📅 Get Today's Date
+      - name: 📅 Get Today's Date
         id: date
         run: echo "DATE_STAMP=$(date +'%Y-%m-%d')" >> $GITHUB_ENV
 
