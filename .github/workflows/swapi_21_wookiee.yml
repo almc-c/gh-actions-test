@@ -53,7 +53,7 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           # create a NEW branch
-          create_new_branch_force: true
+          create_branch: true
           # The branch to commit to. Update 'main' if your default branch is different.
           # //branch: 'main'
           # Define the dynamic branch name: People/21/YYYY-MM-DD
