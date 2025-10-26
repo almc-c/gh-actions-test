@@ -1,5 +1,8 @@
 name: Daily SWAPI Data Update
 
+permissions:
+  contents: write
+  
 on:
   schedule:
     # Runs at 13:00 UTC, which corresponds to 7:00 AM CST
