@@ -19,6 +19,7 @@ jobs:
       - name: ⬇️ Checkout Repository
         # Action to pull the code so we can add new files
         uses: actions/checkout@v4
+        shell: bash
 
       - name: 📅 Get Today's Date
         id: date
