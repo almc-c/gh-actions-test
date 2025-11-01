@@ -15,11 +15,17 @@ jobs:
   fetch-and-commit:
     runs-on: ubuntu-latest
 
+    # === START: GLOBAL DEFAULT SETTING ===
+    # This sets the default shell for ALL 'run:' steps within this job
+    defaults:
+      run:
+        shell: bash
+    # === END: GLOBAL DEFAULT SETTING ===
+
     steps:
       - name: ⬇️ Checkout Repository
         # Action to pull the code so we can add new files
         uses: actions/checkout@v4
-        shell: bash
 
       - name: 📅 Get Today's Date
         id: date
