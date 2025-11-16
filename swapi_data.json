@@ -1,24 +1,24 @@
 {
-  "whrascwo": "Praanakraaoahwhwo",
-  "acwoahrracao": "170",
-  "scracc": "75",
-  "acraahrc_oaooanoorc": "rrrcworo",
-  "corahwh_oaooanoorc": "akraanwo",
-  "worowo_oaooanoorc": "rowoananoooh",
-  "rhahrcaoac_roworarc": "82BBY",
-  "rrwowhwaworc": "scraanwo",
-  "acooscwoohoorcanwa": "acaoaoakc://cohraakah.wawoho/raakah/akanrawhwoaoc/8/",
-  "wwahanscc": [
-    "acaoaoakc://cohraakah.wawoho/raakah/wwahanscc/2/",
-    "acaoaoakc://cohraakah.wawoho/raakah/wwahanscc/3/",
-    "acaoaoakc://cohraakah.wawoho/raakah/wwahanscc/4/",
-    "acaoaoakc://cohraakah.wawoho/raakah/wwahanscc/5/",
-    "acaoaoakc://cohraakah.wawoho/raakah/wwahanscc/6/"
+  "name": "Palpatine",
+  "height": "170",
+  "mass": "75",
+  "hair_color": "grey",
+  "skin_color": "pale",
+  "eye_color": "yellow",
+  "birth_year": "82BBY",
+  "gender": "male",
+  "homeworld": "https://swapi.dev/api/planets/8/",
+  "films": [
+    "https://swapi.dev/api/films/2/",
+    "https://swapi.dev/api/films/3/",
+    "https://swapi.dev/api/films/4/",
+    "https://swapi.dev/api/films/5/",
+    "https://swapi.dev/api/films/6/"
   ],
-  "cakwooaahwoc": [],
-  "howoacahoaanwoc": [],
-  "caorarccacahakc": [],
-  "oarcworaaowowa": "2014-12-15T12:48:05.971000Z",
-  "wowaahaowowa": "2014-12-20T21:17:50.347000Z",
-  "hurcan": "acaoaoakc://cohraakah.wawoho/raakah/akwoooakanwo/21/"
+  "species": [],
+  "vehicles": [],
+  "starships": [],
+  "created": "2014-12-15T12:48:05.971000Z",
+  "edited": "2014-12-20T21:17:50.347000Z",
+  "url": "https://swapi.dev/api/people/21/"
 }
