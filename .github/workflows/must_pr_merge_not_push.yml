@@ -1,0 +1,23 @@
+name: Enforce PR-Only Merge. 
+#Gemini 2.5 Pro assisted
+
+on:
+  push:
+    branches:
+      # This ensures the workflow only runs when 'main' is pushed to.
+      - main
+
+jobs:
+  check_branch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail if pushed directly to main
+        # The condition (if: ...) is the core of the check.
+        # It checks if the event is a 'push' AND the reference is 'refs/heads/main'.
+        # This prevents it from failing on PR merges, which is key.
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          echo "::error::Direct pushes to the 'main' branch are strictly prohibited."
+          echo "Please create a Pull Request (PR) and merge changes only after review."
+          # This command explicitly causes the step, and thus the job, to fail.
+          exit 1
